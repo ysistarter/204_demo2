@@ -1,16 +1,22 @@
-# Name shown in the Actions tab.
-name: Example CI
-# Start the workflow on a push to any branch.
-on: [push]
-# Define the jobs to execute.
+name: Python Unit Tests
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_dispatch:
+
 jobs:
-  # Identify the validation job.
-  validate:
-    # Use a GitHub-hosted Ubuntu runner.
+  unit-tests:
     runs-on: ubuntu-latest
-    # Execute these steps in order.
+
     steps:
-      # Download the repository onto the runner.
-      - uses: actions/checkout@v4
-      # Run a shell command to demonstrate workflow execution.
-      - run: echo "Run validation here"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t python-app .
+
+      - name: Run unit tests
+        run: docker run --rm python-app uv run python -m pytest -v
