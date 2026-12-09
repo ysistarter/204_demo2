@@ -1,0 +1,16 @@
+# Name shown in the Actions tab.
+name: Example CI
+# Start the workflow on a push to any branch.
+on: [push]
+# Define the jobs to execute.
+jobs:
+  # Identify the validation job.
+  validate:
+    # Use a GitHub-hosted Ubuntu runner.
+    runs-on: ubuntu-latest
+    # Execute these steps in order.
+    steps:
+      # Download the repository onto the runner.
+      - uses: actions/checkout@v4
+      # Run a shell command to demonstrate workflow execution.
+      - run: echo "Run validation here"
